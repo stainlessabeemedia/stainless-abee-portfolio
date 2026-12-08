@@ -1,0 +1,24 @@
+
+backend:
+  name: github
+  repo: stainlessabeemedia/stainless-abee-portfolio
+  branch: main
+  site_domain: stainless-abee-portfolio.netlify.app
+
+media_folder: "uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: "projects"
+    label: "Portfolio Projects"
+    folder: "content/projects"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Project Title", name: "title", widget: "string" }
+      - { label: "Category", name: "category", widget: "select", options: ["Photography", "Videography", "Creative Production"] }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Cover Image", name: "image", widget: "image" }
+      - { label: "Project Date", name: "date", widget: "datetime", required: false }
+      - { label: "Video Link", name: "video_url", widget: "string", required: false }
+      - { label: "Featured Project", name: "featured", widget: "boolean", default: false }
